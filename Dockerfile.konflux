@@ -1,7 +1,7 @@
 # UBI 10 — RHEL 10 has PQC crypto by default (no ubi-minimal-pqc / crypto-policies step).
 ARG BASE_IMAGE=registry.access.redhat.com/ubi10/ubi-minimal@sha256:c3fe95ec9f53a3888c47314eb4d08bde09ebde646a428137b445091afe1daf89
 
-FROM registry.access.redhat.com/ubi10/nodejs-24@sha256:57212ff4d61b69442054ba664b9801d0c9368310417847e86bcdc644e46e1e29 AS ui-builder
+FROM registry.access.redhat.com/ubi10/nodejs-24:10.2@sha256:57212ff4d61b69442054ba664b9801d0c9368310417847e86bcdc644e46e1e29 AS ui-builder
 WORKDIR /opt/app-root/src
 USER 0
 COPY --chown=1001:0 mlflow/server/js/ .
@@ -22,7 +22,7 @@ RUN if [ -f /cachi2/cachi2.env ]; then \
     && NODE_OPTIONS="--max_old_space_size=3072" yarn build \
     && NODE_OPTIONS="--max_old_space_size=3072" MLFLOW_API_BASE_URL=/mlflow yarn build:federated
 
-FROM registry.access.redhat.com/ubi10/python-312-minimal@sha256:16cd9d766f812e706f4994aaacb656d338b1054952dcd0ce9627c32011d9574e AS python-builder
+FROM registry.access.redhat.com/ubi10/python-312-minimal:10.2@sha256:16cd9d766f812e706f4994aaacb656d338b1054952dcd0ce9627c32011d9574e AS python-builder
 WORKDIR /src
 USER 0
 # psycopg2 has no el10 wheel on PyPI — needs pg_config + a C toolchain to build the sdist.
